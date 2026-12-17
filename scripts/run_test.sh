@@ -89,7 +89,8 @@ docker_args=(
     --tmpfs "${HOME}/.cache"
     --tmpfs "${HOME}/.config"
     --tmpfs "${HOME}/.cassandra"
-    --tmpfs "${HOME}/go"
+    # Go downloads newer toolchains into the module cache under GOPATH.
+    --tmpfs "${HOME}/go:exec,nosuid"
     --tmpfs "${HOME}/.local:exec,nosuid,size=2g"
     -v "${HOME}/.ccm:${HOME}/.ccm"
     --network=host --privileged
